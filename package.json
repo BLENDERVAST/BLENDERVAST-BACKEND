@@ -1,10 +1,12 @@
 {
-  "name": "fortexa",
+  "name": "blendervast",
   "version": "1.0.0",
-  "description": "Fortexa - policy-controlled agent wallet and security layer on Stellar",
+  "description": "BLENDERVAST - policy-controlled agent wallet and security layer on Stellar",
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:frontend": "next dev -p 3000",
+    "dev:backend": "node backend/server.js",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",

@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { promises as fs } from "node:fs";
 
 import { runWithDatabase } from "@/lib/storage/db";
-import { getFortexaStoreDir, getFortexaStorePath } from "@/lib/storage/paths";
+import { getBLENDERVASTStoreDir, getBLENDERVASTStorePath } from "@/lib/storage/paths";
 
 export type SubmitIdempotencyRecord = {
   userId: string;
@@ -17,7 +17,7 @@ type IdempotencyStoreFile = {
 };
 
 const DEFAULT_RETENTION_DAYS = 7;
-const storePath = getFortexaStorePath("submit-idempotency.json");
+const storePath = getBLENDERVASTStorePath("submit-idempotency.json");
 
 export function hashSignedXdr(signedXdr: string) {
   return createHash("sha256").update(signedXdr).digest("hex");
@@ -36,7 +36,7 @@ function fileKey(userId: string, idempotencyKey: string) {
 }
 
 async function ensureStore() {
-  await fs.mkdir(getFortexaStoreDir(), { recursive: true });
+  await fs.mkdir(getBLENDERVASTStoreDir(), { recursive: true });
   try {
     await fs.access(storePath);
   } catch {

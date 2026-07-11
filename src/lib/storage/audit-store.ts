@@ -2,7 +2,7 @@ import { promises as fs } from "node:fs";
 
 import { GENESIS_HASH, computeEntryHash } from "@/lib/audit/hash-chain";
 import { runWithDatabase } from "@/lib/storage/db";
-import { getFortexaStoreDir, getFortexaStorePath } from "@/lib/storage/paths";
+import { getBLENDERVASTStoreDir, getBLENDERVASTStorePath } from "@/lib/storage/paths";
 import type { AuditEntry, DailyUsage, DecisionType } from "@/lib/types/domain";
 
 type AuditStoreFile = {
@@ -68,7 +68,7 @@ function applyFilter(
   });
 }
 
-const storePath = getFortexaStorePath("audit.json");
+const storePath = getBLENDERVASTStorePath("audit.json");
 
 const baselineUsage: DailyUsage = {
   spentXLM: 0,
@@ -77,7 +77,7 @@ const baselineUsage: DailyUsage = {
 };
 
 async function ensureStore() {
-  await fs.mkdir(getFortexaStoreDir(), { recursive: true });
+  await fs.mkdir(getBLENDERVASTStoreDir(), { recursive: true });
   try {
     await fs.access(storePath);
   } catch {

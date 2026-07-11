@@ -1,11 +1,11 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { URL } from "node:url";
-import { Pool } from "pg";
+import { Pool } from "../node_modules/@types/pg";
 import Redis from "ioredis";
 
 import { defaultPolicyConfig } from "../src/lib/policy/engine";
-import { getFortexaStoreDir } from "../src/lib/storage/paths";
+import { getBLENDERVASTStoreDir } from "../src/lib/storage/paths";
 
 export interface ResetOptions {
   dryRun?: boolean;
@@ -95,7 +95,7 @@ export async function runReset(options: ResetOptions = {}): Promise<{ success: b
   const yesFlag = options.yesFlag ?? process.argv.includes("--yes");
   const databaseUrl = options.databaseUrl ?? process.env.DATABASE_URL;
   const redisUrl = options.redisUrl ?? process.env.REDIS_URL;
-  const storeDir = options.storeDir ?? getFortexaStoreDir();
+  const storeDir = options.storeDir ?? getBLENDERVASTStoreDir();
 
   const rawSharedState = options.sharedStatePath ?? process.env.FORTEXA_SHARED_STATE_PATH;
   let sharedStatePath: string | null = null;
@@ -115,7 +115,7 @@ export async function runReset(options: ResetOptions = {}): Promise<{ success: b
   // Dry-run mode by default
   const isDryRun = options.dryRun ?? !(allowLocalReset && yesFlag);
 
-  log(`=== Fortexa Local Demo State Reset (${isDryRun ? "DRY-RUN" : "APPLY MODE"}) ===\n`);
+  log(`=== BLENDERVAST Local Demo State Reset (${isDryRun ? "DRY-RUN" : "APPLY MODE"}) ===\n`);
 
   // Target files collection
   const fileTargets = [

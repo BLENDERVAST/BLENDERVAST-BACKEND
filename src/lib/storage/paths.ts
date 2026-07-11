@@ -4,7 +4,7 @@ function resolveFromCwd(value: string) {
   return path.isAbsolute(value) ? value : path.join(process.cwd(), value);
 }
 
-export function getFortexaStoreDir() {
+export function getBLENDERVASTStoreDir() {
   const configured = process.env.FORTEXA_STORE_DIR?.trim();
   if (configured) {
     return resolveFromCwd(configured);
@@ -17,6 +17,6 @@ export function getFortexaStoreDir() {
   return path.join(process.cwd(), ".fortexa");
 }
 
-export function getFortexaStorePath(fileName: string) {
-  return path.join(getFortexaStoreDir(), fileName);
+export function getBLENDERVASTStorePath(fileName: string) {
+  return path.join(getBLENDERVASTStoreDir(), fileName);
 }

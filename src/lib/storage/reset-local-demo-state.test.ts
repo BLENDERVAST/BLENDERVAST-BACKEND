@@ -133,7 +133,7 @@ describe("runReset script logic", () => {
 
     // Verify it printed target files and DB tables
     const logged = logOutput.join("\n");
-    expect(logged).toContain("=== Fortexa Local Demo State Reset (DRY-RUN) ===");
+    expect(logged).toContain("=== BLENDERVAST Local Demo State Reset (DRY-RUN) ===");
     expect(logged).toContain("[Target Files]");
     expect(logged).toContain("audit.json");
     expect(logged).toContain("policy.json");

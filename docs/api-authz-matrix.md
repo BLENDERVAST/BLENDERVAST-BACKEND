@@ -1,10 +1,10 @@
 # API Authorization Matrix
 
-This document is the single source of truth for authorization requirements across all Fortexa API routes. It is maintained alongside the route implementations and must be updated whenever routes or roles change.
+This document is the single source of truth for authorization requirements across all BLENDERVAST API routes. It is maintained alongside the route implementations and must be updated whenever routes or roles change.
 
 ## Authorization Model
 
-Fortexa uses two roles:
+BLENDERVAST uses two roles:
 
 | Role | Description |
 |------|-------------|

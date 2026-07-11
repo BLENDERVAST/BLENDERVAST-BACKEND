@@ -1,14 +1,14 @@
-# Fortexa
+# BLENDERVAST
 
 
 
 <p align="center">
-  <img src="public/fortexa-logo.jpeg" alt="Fortexa logo" width="200" />
+  <img src="public/fortexa-logo.jpeg" alt="BLENDERVAST logo" width="200" />
 </p>
 
 <p align="center"><strong>Policy-Controlled Payment Firewall for Autonomous Agent Actions on Stellar</strong></p>
 
-Fortexa is a **policy-controlled payment firewall for autonomous agent actions on Stellar**.
+BLENDERVAST is a **policy-controlled payment firewall for autonomous agent actions on Stellar**.
 It sits between agent intent and economic execution, applies governance/risk checks, and keeps an auditable decision trail.
 
 This document reflects the **current implementation** in this repository.
@@ -21,7 +21,7 @@ See [docs/SCF_TRANCHE_PLAN.md](docs/SCF_TRANCHE_PLAN.md) for the Stellar Communi
 
 Agentic systems can now trigger real payments. That creates a new risk layer: high-speed model decisions can become high-impact economic actions.
 
-Fortexa adds a control plane between intent and money movement:
+BLENDERVAST adds a control plane between intent and money movement:
 
 - Policy checks before execution
 - Risk scoring on suspicious behavior
@@ -29,7 +29,7 @@ Fortexa adds a control plane between intent and money movement:
 - Wallet-native signed XDR flow
 - Auditable evidence trail for every decision
 
-In short: Fortexa is the safety layer for agentic payments.
+In short: BLENDERVAST is the safety layer for agentic payments.
 
 ---
 
@@ -45,7 +45,7 @@ If you only read one section, read this:
 
 ### ✅ Reviewer Checklist: Wallet-Bound Payment Flow
 
-The core security premise of Fortexa is that it **does not hold private keys or perform server-side signing.**
+The core security premise of BLENDERVAST is that it **does not hold private keys or perform server-side signing.**
 This end-to-end flow validates that design:
 
 | Step | UI / Route | Source / Logic | Expected Signal |
@@ -59,13 +59,13 @@ This end-to-end flow validates that design:
 | **7. Explorer Link** | `/console` | [`src/components/decision-console.tsx`](src/components/decision-console.tsx) | **Success**: Clickable link to Stellar Expert confirming hash matches. |
 | **8. Audit Evidence** | `/activity`<br>`/ops` | [`GET /api/audit`](src/app/api/audit/route.ts) <br> [`src/app/activity/page.tsx`](src/app/activity/page.tsx) | **Success**: Immutable record of the original decision and execution hash. |
 
-*(Note: Fortexa is currently built for testnet validation. Mainnet readiness requires further risk intel integrations.)*
+*(Note: BLENDERVAST is currently built for testnet validation. Mainnet readiness requires further risk intel integrations.)*
 
 ---
 
 ## 3) 🧭 Current Product Model
 
-Fortexa currently runs with a strict wallet-bound model:
+BLENDERVAST currently runs with a strict wallet-bound model:
 
 1. User logs in with wallet (`/login`).
 2. Session is created with role (`operator` / `viewer`).
@@ -80,7 +80,7 @@ Fortexa currently runs with a strict wallet-bound model:
 
 ### 4.1 Wallet-only Login
 
-Fortexa uses a challenge-signature login flow:
+BLENDERVAST uses a challenge-signature login flow:
 
 1. Client requests a one-time login challenge via `POST /api/auth/challenge` with the wallet public key (`G...`).
 2. The server returns a short-lived challenge message bound to that wallet.
@@ -115,7 +115,7 @@ Challenge TTL: `FORTEXA_AUTH_CHALLENGE_TTL_SECONDS` (default `300`).
 
 ## 5) 👛 Wallet and Signing Model (Current)
 
-Fortexa currently does **not perform server-side signing or private-key custody**.
+BLENDERVAST currently does **not perform server-side signing or private-key custody**.
 
 - Session is wallet-bound at login.
 - Execution source wallet is derived from session identity.
@@ -150,7 +150,7 @@ Simulation is strictly read-only: it never saves the policy and never consumes u
 
 ### 6.2 Signed XDR Payment Path
 
-1. Evaluate action in `/console` with a **payment quote** (`paymentQuoteInput`: destination, optional memo, network). On `APPROVE`/`WARN`, Fortexa stores an immutable `paymentQuote` on the audit entry.
+1. Evaluate action in `/console` with a **payment quote** (`paymentQuoteInput`: destination, optional memo, network). On `APPROVE`/`WARN`, BLENDERVAST stores an immutable `paymentQuote` on the audit entry.
 2. Build unsigned tx: `POST /api/stellar/build-payment` with `auditEntryId` plus the same destination, amount, asset, memo, and network. The server verifies every field against the authorized quote **before** constructing XDR.
 3. `Submit Signed XDR` orchestrates signing/submission path:
    - if signed input is already present → submit directly
@@ -489,7 +489,7 @@ Stores include:
 - `submit-idempotency-store`
 
 If `DATABASE_URL` is available and healthy, Postgres is used.
-Otherwise Fortexa falls back to local JSON files:
+Otherwise BLENDERVAST falls back to local JSON files:
 - local/dev default: `.fortexa/*.json`
 - Vercel default: `/tmp/fortexa/*.json`
 
@@ -530,7 +530,7 @@ Optional overrides:
 4. Server-side signing remains intentionally disabled.
 5. Full end-to-end automated coverage for the complete decision-to-payment lifecycle is still limited.
 
-Fortexa is intentionally optimized for hackathon clarity and wallet-native control, not full production deployment.
+BLENDERVAST is intentionally optimized for hackathon clarity and wallet-native control, not full production deployment.
 
 ---
 

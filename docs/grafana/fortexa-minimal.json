@@ -15,7 +15,7 @@
       }
     ]
   },
-  "description": "Minimal Fortexa observability dashboard. Three panels backed by the metrics exposed at /api/metrics?format=prometheus: request rate by route, error rate by route, and p95 latency by route.",
+  "description": "Minimal BLENDERVAST observability dashboard. Three panels backed by the metrics exposed at /api/metrics?format=prometheus: request rate by route, error rate by route, and p95 latency by route.",
   "editable": true,
   "fiscalYearStartMonth": 0,
   "graphTooltip": 0,
@@ -336,7 +336,7 @@
   },
   "timepicker": {},
   "timezone": "",
-  "title": "Fortexa — Minimal",
+  "title": "BLENDERVAST — Minimal",
   "uid": "fortexa-minimal",
   "version": 1,
   "weekStart": ""

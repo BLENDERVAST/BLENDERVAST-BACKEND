@@ -1,6 +1,6 @@
-# Fortexa Observability Guide
+# BLENDERVAST Observability Guide
 
-Fortexa exposes lightweight, Prometheus-compatible metrics for every API route. This guide covers how to scrape them, sample PromQL for common dashboards/alerts, and where to look inside the app.
+BLENDERVAST exposes lightweight, Prometheus-compatible metrics for every API route. This guide covers how to scrape them, sample PromQL for common dashboards/alerts, and where to look inside the app.
 
 > Metrics implementation: [`src/lib/observability/metrics.ts`](../src/lib/observability/metrics.ts)
 
@@ -18,7 +18,7 @@ The `/ops` page in the app renders the same data for human operators.
 
 ### Auth
 
-Both `/api/metrics` variants require an **operator** session. Fortexa uses an HMAC-signed cookie named `fortexa_session`, set when a wallet signs in via `POST /api/auth/login`.
+Both `/api/metrics` variants require an **operator** session. BLENDERVAST uses an HMAC-signed cookie named `fortexa_session`, set when a wallet signs in via `POST /api/auth/login`.
 
 For local development (when `FORTEXA_OPERATOR_WALLETS` is unset), any valid-format Stellar public key resolves to the operator role. In production, set `FORTEXA_OPERATOR_WALLETS` to the comma-separated list of operator wallet keys.
 
@@ -57,7 +57,7 @@ fortexa_request_duration_ms_p95{route="/api/health",method="GET"} 1.00
 
 ## Prometheus scrape config
 
-Fortexa's metrics endpoint is cookie-protected. Use Prometheus' `authorization` or `cookies` support via the `Cookie` header to authenticate.
+BLENDERVAST's metrics endpoint is cookie-protected. Use Prometheus' `authorization` or `cookies` support via the `Cookie` header to authenticate.
 
 ```yaml
 scrape_configs:
@@ -84,7 +84,7 @@ scrape_configs:
           - "fortexa_session=<paste-signed-token-here>"
 ```
 
-If your environment does not allow long-lived cookies, an alternative is to put a small auth-injecting proxy (e.g. nginx, Envoy, or a sidecar) in front of Fortexa that adds the `Cookie` header on each request.
+If your environment does not allow long-lived cookies, an alternative is to put a small auth-injecting proxy (e.g. nginx, Envoy, or a sidecar) in front of BLENDERVAST that adds the `Cookie` header on each request.
 
 ### Local verification
 
@@ -172,7 +172,7 @@ sum by (result) (rate(fortexa_stellar_submit_results_total[5m]))
 groups:
   - name: fortexa
     rules:
-      - alert: FortexaHighErrorRate
+      - alert: BLENDERVASTHighErrorRate
         expr: |
           (
             sum by (route) (rate(fortexa_request_errors_total[5m]))
@@ -183,7 +183,7 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: "Fortexa error rate >5% on {{ $labels.route }}"
+          summary: "BLENDERVAST error rate >5% on {{ $labels.route }}"
 ```
 
 ---
@@ -197,7 +197,7 @@ To import:
 
 1. In Grafana, go to **Dashboards → New → Import**.
 2. Upload `fortexa-minimal.json` (or paste its contents).
-3. When prompted, select your Fortexa Prometheus datasource for the `DS_PROMETHEUS` variable.
+3. When prompted, select your BLENDERVAST Prometheus datasource for the `DS_PROMETHEUS` variable.
 
 Panels:
 
@@ -222,7 +222,7 @@ For operators who don't want to wire up Prometheus, the `/ops` page renders the 
 ## Notes & caveats
 
 - **In-memory only.** All buckets live in the Node process. Restarting the server resets counters. For long-term retention, scrape into Prometheus.
-- **Per-instance.** If Fortexa is horizontally scaled, each replica exposes its own counters. Aggregate with `sum by (route)` in PromQL.
+- **Per-instance.** If BLENDERVAST is horizontally scaled, each replica exposes its own counters. Aggregate with `sum by (route)` in PromQL.
 - **No histogram.** p95 is a gauge derived from a 500-sample ring buffer, not a true Prometheus histogram. Don't use it for cross-instance percentile aggregation.
 - **Local vs deployed auth.** Locally, no allowlist means any pubkey works. In production, set `FORTEXA_OPERATOR_WALLETS` to restrict.
 
@@ -252,7 +252,7 @@ If an upstream proxy or load balancer already set an `x-request-id` header on th
 
 ## Audit Export Verifier
 
-Fortexa stores a tamper-evident hash chain in every audit entry (`entryHash` / `previousHash`).
+BLENDERVAST stores a tamper-evident hash chain in every audit entry (`entryHash` / `previousHash`).
 The verifier CLI lets you confirm integrity of an exported audit file **without** a database,
 wallet session, or running Next.js server.
 

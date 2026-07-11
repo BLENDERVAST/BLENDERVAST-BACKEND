@@ -1,11 +1,11 @@
-# 🏗️ Fortexa Architecture
+# 🏗️ BLENDERVAST Architecture
 
 > This document describes the architecture **as currently implemented in this repository**, not an idealized target state.
 > This file is intended for technical reviewers; see `README.md` for product framing and demo-first flow.
 
 ## 1) 🎯 System Purpose
 
-Fortexa is a policy-controlled payment firewall for agent-triggered actions on Stellar.  
+BLENDERVAST is a policy-controlled payment firewall for agent-triggered actions on Stellar.  
 It inserts a decision layer between agent intent and transaction submission.
 
 Core intent:
@@ -66,7 +66,7 @@ flowchart TB
     WalletExt[Wallet Extension\n(Freighter etc.)]
   end
 
-  subgraph AppBoundary[Fortexa Application Boundary]
+  subgraph AppBoundary[BLENDERVAST Application Boundary]
     WebUI[Next.js UI]
     ApiRoutes[API Routes + Validation]
     Authz[Session + Role Authorization]

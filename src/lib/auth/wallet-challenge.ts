@@ -40,7 +40,7 @@ export function buildChallengeMessage(input: {
 }) {
   const expiresAt = new Date(input.expiresAtMs).toISOString();
   return [
-    "Fortexa wallet login",
+    "BLENDERVAST wallet login",
     `Challenge: ${input.challengeId}`,
     `Wallet: ${input.publicKey}`,
     `Expires: ${expiresAt}`,

@@ -1,7 +1,7 @@
 import { promises as fs } from "node:fs";
 
 import { runWithDatabase } from "@/lib/storage/db";
-import { getFortexaStoreDir, getFortexaStorePath } from "@/lib/storage/paths";
+import { getBLENDERVASTStoreDir, getBLENDERVASTStorePath } from "@/lib/storage/paths";
 
 export type UserWallet = {
   userId: string;
@@ -17,10 +17,10 @@ type WalletStoreFile = {
   wallets: Record<string, UserWallet | { [key: string]: unknown }>;
 };
 
-const storePath = getFortexaStorePath("wallets.json");
+const storePath = getBLENDERVASTStorePath("wallets.json");
 
 async function ensureStore() {
-  await fs.mkdir(getFortexaStoreDir(), { recursive: true });
+  await fs.mkdir(getBLENDERVASTStoreDir(), { recursive: true });
   try {
     await fs.access(storePath);
   } catch {

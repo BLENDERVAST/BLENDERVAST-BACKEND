@@ -2,11 +2,11 @@ import { promises as fs } from "node:fs";
 
 import { defaultPolicyConfig } from "@/lib/policy/engine";
 import { runWithDatabase } from "@/lib/storage/db";
-import { getFortexaStoreDir, getFortexaStorePath } from "@/lib/storage/paths";
+import { getBLENDERVASTStoreDir, getBLENDERVASTStorePath } from "@/lib/storage/paths";
 import type { PolicyConfig } from "@/lib/types/domain";
 
-const storePath = getFortexaStorePath("policy.json");
-const historyPath = getFortexaStorePath("policy-history.json");
+const storePath = getBLENDERVASTStorePath("policy.json");
+const historyPath = getBLENDERVASTStorePath("policy-history.json");
 
 type PolicyStoreFile = {
   policy: PolicyConfig;
@@ -53,7 +53,7 @@ type PolicyHistoryFile = {
 };
 
 async function ensureStore() {
-  await fs.mkdir(getFortexaStoreDir(), { recursive: true });
+  await fs.mkdir(getBLENDERVASTStoreDir(), { recursive: true });
   try {
     await fs.access(storePath);
   } catch {

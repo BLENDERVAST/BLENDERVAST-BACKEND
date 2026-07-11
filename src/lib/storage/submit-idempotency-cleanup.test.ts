@@ -10,7 +10,7 @@ vi.hoisted(() => {
   delete process.env.FORTEXA_IDEMPOTENCY_RETENTION_DAYS;
 });
 
-import { getFortexaStorePath } from "@/lib/storage/paths";
+import { getBLENDERVASTStorePath } from "@/lib/storage/paths";
 import {
   cleanupOldIdempotencyRecords,
   getIdempotencyRetentionDays,
@@ -19,7 +19,7 @@ import {
 } from "@/lib/storage/submit-idempotency-store";
 
 const TEST_USER = "cleanup-test-user";
-const storePath = getFortexaStorePath("submit-idempotency.json");
+const storePath = getBLENDERVASTStorePath("submit-idempotency.json");
 
 function daysAgo(days: number): string {
   const d = new Date();
